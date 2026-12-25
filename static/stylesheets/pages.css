@@ -1,0 +1,12 @@
+@import url("main.css");
+body
+{
+background-image:url('../images/hexagonmad.jpg');
+color:#98583C;
+font-size:15;
+font-family:Century Gothic;
+src: url('http://moorelife.nl/fonts/cgothic.ttf');
+background-repeat:repeat;
+background-attachment:float;
+background-position:topleft;
+} 

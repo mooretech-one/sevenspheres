@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" type="text/css" href="../stylesheets/main.css">
+</head>
+
+<body style="background:url(../images/hexagonmad.jpg) repeat center center fixed">
+    <h1>SphereMaker tool</h1>
+    <p>
+        The SevenSphere tool is a custom tool for creating SevenSpheres, which are a way of exploring knowledge in
+        a guided manner. It is based on the SevenSphere symbol created by Andre Slabber, which is derived from the
+        ancient Yin and Yang symbol. Over time, it was found that it helps to organize ones knowledge about concepts
+        by surrounding them with other aspects of the concept.
+    </p>
+    <h2>Diagram</h2>
+    <p>
+        <img src="../images/diagram.jpg" alt="diagram"  class="center-small-image"><br/>
+        The SevenSphere symbol connects one central concept, and six surrounding concepts to enhance the mental
+        image of the concept in the center. The six 'satellites' can be either a six step cycle, a pair of triangles
+        describing a stable and a dynamic aspect of the center concept, or three pairs of opposing or matched
+        concepts that further explain what we think about the center concept. This is based on the observation
+        that humans are said to only be able to focus on seven things at the same time, and the idea that memories
+        in the brain are persisted because neurons form cyclic structures to self-reinforce the concepts.
+    </p>
+    <p>
+        By clicking on any of the surrounding spheres, you switch to that concept, and will be shown its SevenSphere
+        if it exists already. If not, only the center is filled, and the surrounding spheres remain empty. The center
+        sphere itself can not be clicked.
+    </p>
+    <h2>Manipulation buttons</h2>
+    <p>
+        <img src="../images/manipulation.png" alt="manipulation"  class="center-small-image"><br/>
+        There are 18 buttons to manipulate the contents of the spheres by exchanging them. The first row does entire
+        symbol operations, and the exchanging of two opposite spheres. The second row switches any two adjacent outer
+        spheres, and the third row exchanges two spheres on one of the triangular sides.
+    </p>
+    <h2>Text Fields</h2>
+    <p>
+        <img src="../images/textfields.png" alt="text fields"  class="center-small-image"><br/>
+        The text fields correspond one-on-one with the spheres. You can enter new text there, if needed splitting it
+        up with a space to format the text into three lines maximum. Leaving a field applies the new text to the
+        current view immediately. There is no separate SET button.
+    </p>
+    <h2>Function buttons</h2>
+    <p>
+        <img src="../images/buttons.png" alt="buttons"  class="center-small-image"><br/>
+        These buttons act on the current view (the one in the address bar as ?v=0 through ?v=6).
+    </p>
+    <h3>Clear</h3>
+    <p>
+        Clears all seven fields and the filename in the current view.
+    </p>
+    <h3>Load</h3>
+    <p>
+        Loads the SevenSphere selected in the Filename list into the current view.
+    </p>
+    <h3>Save</h3>
+    <p>
+        Saves the current seven fields as a SevenSphere JSON file. The filename is based on the center concept
+        and a short hash of the surrounding text.
+    </p>
+    <h3>Delete</h3>
+    <p>
+        Deletes the selected SevenSphere file and clears the current view.
+    </p>
+    <h3>Capture</h3>
+    <p>
+        Downloads a screenshot of the SevenSphere symbol as a JPEG image.
+    </p>
+    <h3>COPY</h3>
+    <p>
+        Copies the JSON of the SevenSphere selected in the Filename list to the clipboard.
+        Save or load a sphere first. Edits that have not been saved are not included.
+    </p>
+    <h3>PASTE</h3>
+    <p>
+        Reads JSON from the clipboard and applies it to the current view: the seven fields
+        and the filename, when those keys are present.
+    </p>
+    <h3>Help</h3>
+    <p>
+        Opens this help page.
+    </p>
+</body>
+</html>

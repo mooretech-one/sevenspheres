@@ -1,0 +1,5 @@
+# gitleaks config for SevenSpheres. Uses the built-in default rules.
+title = "SevenSpheres gitleaks config"
+
+[extend]
+useDefault = true

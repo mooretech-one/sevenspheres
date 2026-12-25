@@ -1,0 +1,53 @@
+# Build output
+dist/
+build/
+spheres
+spheres-*
+
+# Python tooling (if any)
+.venv/
+__pycache__/
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+spheres
+spheremaker
+/bin/
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.html
+coverage.txt
+
+# Dependency directories
+vendor/
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# OS generated
+Thumbs.db
+
+# Local data (keep structure but not huge binaries if any)
+# data/  -- we want to keep the knowledge base
+data/
+data.bak-*/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# The old nested repo
+Spheres/

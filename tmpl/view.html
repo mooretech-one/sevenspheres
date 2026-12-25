@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<link rel="stylesheet" type="text/css" href="../stylesheets/main.css">
+	<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+
+<body style="background:url(../images/hexagonmad.jpg) repeat center center fixed" data-view="{{.ViewID}}">
+<div id="outer-container">
+	<table class="bordered"><tr>
+		<td>
+			<div id="inner-container">
+				<img src="../images/SevensphereTightFit.png" class="image-square">
+				<div id="sphereGrey" class="sphere">
+					<img src="../images/SevenSphereTransparent.png" class="image-circle">
+					<text id="textGrey" class="centered">{{.Grey}}</text>
+				</div>
+				<div id="sphereCyan" class="sphere">
+					<img src="../images/SevenSphereTransparent.png" class="image-circle">
+					<text id="textCyan" class="centered" >{{.Cyan}}</text>
+				</div>
+				<div id="sphereBlue" class="sphere">
+					<img src="../images/SevenSphereTransparent.png" class="image-circle">
+					<text id="textBlue" class="centered">{{.Blue}}</text>
+				</div>
+				<div id="sphereMagenta" class="sphere">
+					<img src="../images/SevenSphereTransparent.png" class="image-circle">
+					<text id="textMagenta" class="centered">{{.Magenta}}</text>
+				</div>
+				<div id="sphereRed" class="sphere">
+					<img src="../images/SevenSphereTransparent.png" class="image-circle">
+					<text id="textRed" class="centered">{{.Red}}</text>
+				</div>
+				<div id="sphereYellow" class="sphere">
+					<img src="../images/SevenSphereTransparent.png" class="image-circle">
+					<text id="textYellow" class="centered">{{.Yellow}}</text>
+				</div>
+				<div id="sphereGreen" class="sphere">
+					<img src="../images/SevenSphereTransparent.png" class="image-circle">
+					<text id="textGreen" class="centered">{{.Green}}</text>
+				</div>
+			</div></td>
+	</tr></table>
+	<br/>
+	<div>
+		<center>
+			<table class="table-noborder"><tr><td>
+				<table class="table-noborder">
+					<tr class="table-noborder">
+						<td><img src="../images/rotate.jpg" id="buttonRotate"/></td>
+						<td><img src="../images/mirror.jpg" id="buttonMirror"/></td>
+						<td><img src="../images/flip.jpg" id="buttonFlip"/></td>
+						<td><img src="../images/red_cyan.jpg" id="buttonRedCyan"/></td>
+						<td><img src="../images/blue_yellow.jpg" id="buttonBlueYellow"/></td>
+						<td><img src="../images/magenta_green.jpg" id="buttonMagentaGreen"/></td>
+						<td><img src="../images/cyan_blue.jpg" id="buttonCyanBlue"/></td>
+						<td><img src="../images/blue_magenta.jpg" id="buttonBlueMagenta"/></td>
+						<td><img src="../images/magenta_red.jpg" id="buttonMagentaRed"/></td>
+					</tr>
+					<tr class="table-noborder">
+						<td><img src="../images/red_yellow.jpg" id="buttonRedYellow"/></td>
+						<td><img src="../images/yellow_green.jpg" id="buttonYellowGreen"/></td>
+						<td><img src="../images/green_cyan.jpg" id="buttonGreenCyan"/></td>
+						<td><img src="../images/cyan_magenta.jpg" id="buttonCyanMagenta"/></td>
+						<td><img src="../images/blue_red.jpg" id="buttonBlueRed"/></td>
+						<td><img src="../images/magenta_yellow.jpg" id="buttonMagentaYellow"/></td>
+						<td><img src="../images/red_green.jpg" id="buttonRedGreen"/></td>
+						<td><img src="../images/yellow_cyan.jpg" id="buttonYellowCyan"/></td>
+						<td><img src="../images/green_blue.jpg" id="buttonGreenBlue"/></td>
+					</tr>
+				</table>
+				<br/>
+				<table class="table-noborder">
+					<tr>
+						<td><label for="inputGrey">Grey:</label></td>
+						<td colspan="5"><input type="text" value="{{.Page.Grey}}" style="width: 500px;" id="inputGrey" name="inputGrey" onchange="updateFields()"></td>
+					</tr>
+					<tr>
+						<td><label for="inputCyan">Cyan:</label></td>
+						<td colspan="5"><input type="text" value="{{.Page.Cyan}}" style="width: 500px;" id="inputCyan" name="inputCyan" onchange="updateFields()"></td>
+					</tr>
+					<tr>
+						<td><label for="inputBlue">Blue:</label></td>
+						<td colspan="5"><input type="text" value="{{.Page.Blue}}" style="width: 500px;" id="inputBlue" name="inputBlue" onchange="updateFields()"></td>
+					</tr>
+					<tr>
+						<td><label for="inputMagenta">Magenta:</label></td>
+						<td colspan="5"><input type="text" value="{{.Page.Magenta}}" style="width: 500px;" id="inputMagenta" name="inputMagenta" onchange="updateFields()"></td>
+					</tr>
+					<tr>
+						<td><label for="inputRed">Red:</label></td>
+						<td colspan="5"><input type="text" value="{{.Page.Red}}" style="width: 500px;" id="inputRed" name="inputRed" onchange="updateFields()"></td>
+					</tr>
+					<tr>
+						<td><label for="inputYellow">Yellow:</label></td>
+						<td colspan="5"><input type="text" value="{{.Page.Yellow}}" style="width: 500px;" id="inputYellow" name="inputYellow" onchange="updateFields()"></td>
+					</tr>
+					<tr>
+						<td><label for="inputGreen">Green:</label></td>
+						<td colspan="5"><input type="text" value="{{.Page.Green}}" style="width: 500px;" id="inputGreen" name="inputGreen" onchange="updateFields()"></td>
+					</tr>
+					<tr>
+						<td><label for="inputFilename">Filename:</label></td>
+						<td colspan="5">
+							<select id="inputFilename" name="inputFilename" style="width: 500px;" onchange="if(this.value) go('../load/', {filename: this.value})">
+								<option value="">Select a file</option>
+								{{range .JSONFiles}}
+								<option value="{{.}}" {{if eq . $.Page.Filename}}selected{{end}}>{{.}}</option>
+								{{end}}
+							</select>
+						</td>
+					</tr>
+				</table>
+				<table class="table-noborder">
+					<tr>
+						<td><img src="../images/clear.jpg" id="buttonClear"></td>
+						<td><img src="../images/load.jpg" id="buttonLoad"></td>
+						<td><img src="../images/save.jpg" id="buttonSave"></td>
+						<td><img src="../images/delete.jpg" id="buttonDelete"></td>
+						<td><img src="../images/capture.jpg" id="buttonCapture"></td>
+						<td><img src="../images/copy.jpg" id="buttonCopy"></td>
+						<td><img src="../images/paste.jpg" id="buttonPaste"></td>
+						<td><img src="../images/help.jpg" id="buttonHelp"></td>
+					</tr>
+				</table>
+			</table>
+		</center>
+	</div>
+</div>
+
+<script>
+	function currentView() {
+		const fromQuery = parseInt(new URLSearchParams(window.location.search).get("v"), 10);
+		if (!isNaN(fromQuery) && fromQuery >= 0 && fromQuery <= 6) {
+			return fromQuery;
+		}
+		const fromPage = parseInt(document.body.dataset.view, 10);
+		if (!isNaN(fromPage) && fromPage >= 0 && fromPage <= 6) {
+			return fromPage;
+		}
+		return 0;
+	}
+
+	function go(path, extra) {
+		const params = extra instanceof URLSearchParams ? extra : new URLSearchParams(extra || undefined);
+		params.set("v", String(currentView()));
+		const pathOnly = String(path).split("?")[0];
+		window.location.assign(pathOnly + "?" + params.toString());
+	}
+
+	// const sphereGrey = document.getElementById("sphereGrey");
+	const sphereCyan = document.getElementById("sphereCyan");
+	const sphereBlue = document.getElementById("sphereBlue");
+	const sphereMagenta = document.getElementById("sphereMagenta");
+	const sphereRed = document.getElementById("sphereRed");
+	const sphereYellow = document.getElementById("sphereYellow");
+	const sphereGreen = document.getElementById("sphereGreen");
+	const buttonRotate = document.getElementById("buttonRotate");
+	const buttonMirror = document.getElementById("buttonMirror");
+	const buttonFlip = document.getElementById("buttonFlip");
+	const buttonRedCyan = document.getElementById("buttonRedCyan");
+	const buttonMagentaGreen = document.getElementById("buttonMagentaGreen");
+	const buttonBlueYellow = document.getElementById("buttonBlueYellow");
+	const buttonCyanBlue = document.getElementById("buttonCyanBlue");
+	const buttonBlueMagenta = document.getElementById("buttonBlueMagenta");
+	const buttonMagentaRed = document.getElementById("buttonMagentaRed");
+	const buttonRedYellow = document.getElementById("buttonRedYellow");
+	const buttonYellowGreen = document.getElementById("buttonYellowGreen");
+	const buttonGreenCyan = document.getElementById("buttonGreenCyan");
+	const buttonCyanMagenta = document.getElementById("buttonCyanMagenta");
+	const buttonBlueRed = document.getElementById("buttonBlueRed");
+	const buttonMagentaYellow = document.getElementById("buttonMagentaYellow");
+	const buttonRedGreen = document.getElementById("buttonRedGreen");
+	const buttonYellowCyan = document.getElementById("buttonYellowCyan");
+	const buttonGreenBlue = document.getElementById("buttonGreenBlue");
+	const inputGrey = document.getElementById("inputGrey");
+	const inputCyan = document.getElementById("inputCyan");
+	const inputBlue = document.getElementById("inputBlue");
+	const inputMagenta = document.getElementById("inputMagenta");
+	const inputRed = document.getElementById("inputRed");
+	const inputYellow = document.getElementById("inputYellow");
+	const inputGreen = document.getElementById("inputGreen");
+	const inputFilename = document.getElementById("inputFilename");
+	const buttonClear = document.getElementById("buttonClear");
+	const buttonLoad = document.getElementById("buttonLoad");
+	const buttonSave = document.getElementById("buttonSave");
+	const buttonHelp = document.getElementById("buttonHelp");
+
+	function updateFields() {
+		const params = new URLSearchParams();
+		params.set("Grey", document.getElementById("inputGrey").value);
+		params.set("Cyan", document.getElementById("inputCyan").value);
+		params.set("Blue", document.getElementById("inputBlue").value);
+		params.set("Magenta", document.getElementById("inputMagenta").value);
+		params.set("Red", document.getElementById("inputRed").value);
+		params.set("Yellow", document.getElementById("inputYellow").value);
+		params.set("Green", document.getElementById("inputGreen").value);
+
+		go("../settext/", params);
+	}
+
+	sphereCyan.addEventListener("click", function() {
+		go("/sc/");
+	});
+	sphereBlue.addEventListener("click", function() {
+		go("/sb/");
+	});
+	sphereMagenta.addEventListener("click", function() {
+		go("/sm/");
+	});
+	sphereRed.addEventListener("click", function() {
+		go("/sr/");
+	});
+	sphereYellow.addEventListener("click", function() {
+		go("/sy/");
+	});
+	sphereGreen.addEventListener("click", function() {
+		go("/sg/");
+	});
+
+	buttonRotate.addEventListener("click", function() {
+		go("../rotate/");
+	});
+	buttonMirror.addEventListener("click", function() {
+		go("../mirror/");
+	});
+	buttonFlip.addEventListener("click", function() {
+		go("../flip/");
+	});
+	buttonRedCyan.addEventListener("click", function() {
+		go("../rc/");
+	});
+	buttonMagentaGreen.addEventListener("click", function() {
+		go("../mg/");
+	});
+	buttonBlueYellow.addEventListener("click", function() {
+		go("../by/");
+	});
+	buttonCyanBlue.addEventListener("click", function() {
+		go("../cb/");
+	});
+	buttonBlueMagenta.addEventListener("click", function() {
+		go("../bm/");
+	});
+	buttonMagentaRed.addEventListener("click", function() {
+		go("../mr/");
+	});
+	buttonRedYellow.addEventListener("click", function() {
+		go("../ry/");
+	});
+	buttonYellowGreen.addEventListener("click", function() {
+		go("../yg/");
+	});
+	buttonGreenCyan.addEventListener("click", function() {
+		go("../gc/");
+	});
+	buttonCyanMagenta.addEventListener("click", function() {
+		go("../cm/");
+	});
+	buttonBlueRed.addEventListener("click", function() {
+		go("../br/");
+	});
+	buttonMagentaYellow.addEventListener("click", function() {
+		go("../my/");
+	});
+	buttonRedGreen.addEventListener("click", function() {
+		go("../rg/");
+	});
+	buttonYellowCyan.addEventListener("click", function() {
+		go("../yc/");
+	});
+	buttonGreenBlue.addEventListener("click", function() {
+		go("../gb/");
+	});
+	buttonHelp.addEventListener("click", function() {
+		window.location.assign("../help.html");
+	});
+
+	async function copyText(text) {
+		if (navigator.clipboard && window.isSecureContext) {
+			await navigator.clipboard.writeText(text);
+			return;
+		}
+		const area = document.createElement("textarea");
+		area.value = text;
+		area.setAttribute("readonly", "");
+		area.style.position = "fixed";
+		area.style.left = "-9999px";
+		document.body.appendChild(area);
+		area.select();
+		const ok = document.execCommand("copy");
+		document.body.removeChild(area);
+		if (!ok) {
+			throw new Error("copy failed");
+		}
+	}
+
+	const sphereKeys = ["Grey", "Cyan", "Blue", "Magenta", "Red", "Yellow", "Green", "Filename"];
+
+	document.getElementById("buttonCopy").addEventListener("click", async function() {
+		const button = document.getElementById("buttonCopy");
+		const filename = inputFilename.value;
+		if (!filename) {
+			alert("Select a saved SevenSphere first.");
+			return;
+		}
+		try {
+			const res = await fetch("../json/?filename=" + encodeURIComponent(filename));
+			if (!res.ok) {
+				alert("Could not read the saved SevenSphere.");
+				return;
+			}
+			await copyText(await res.text());
+			button.src = "../images/copied.jpg";
+			setTimeout(function() { button.src = "../images/copy.jpg"; }, 1200);
+		} catch (err) {
+			alert("Could not copy the saved SevenSphere.");
+		}
+	});
+
+	document.getElementById("buttonPaste").addEventListener("click", async function() {
+		try {
+			const text = (await navigator.clipboard.readText()).trim();
+			const data = JSON.parse(text);
+			if (!data || typeof data !== "object" || Array.isArray(data)) {
+				alert("Clipboard is not a SevenSphere JSON object.");
+				return;
+			}
+			const params = new URLSearchParams();
+			for (const key of sphereKeys) {
+				if (!Object.prototype.hasOwnProperty.call(data, key) || data[key] == null) {
+					continue;
+				}
+				if (typeof data[key] !== "string" && typeof data[key] !== "number") {
+					alert("Clipboard JSON has a field that is not text.");
+					return;
+				}
+				params.set(key, String(data[key]));
+			}
+			if (!params.has("Grey") && !params.has("Cyan") && !params.has("Blue") && !params.has("Magenta") && !params.has("Red") && !params.has("Yellow") && !params.has("Green")) {
+				alert("Clipboard JSON has no SevenSphere fields.");
+				return;
+			}
+			go("../settext/", params);
+		} catch (err) {
+			alert("Could not paste a SevenSphere from the clipboard.");
+		}
+	});
+
+	buttonSave.addEventListener("click", function() {
+		const params = new URLSearchParams();
+		params.set("Grey", inputGrey.value);
+		params.set("Cyan", inputCyan.value);
+		params.set("Blue", inputBlue.value);
+		params.set("Magenta", inputMagenta.value);
+		params.set("Red", inputRed.value);
+		params.set("Yellow", inputYellow.value);
+		params.set("Green", inputGreen.value);
+		params.set("Filename", inputFilename.value);
+
+		go("../save/", params);
+	});
+
+	buttonLoad.addEventListener("click", function() {
+		let filename = document.getElementById("inputFilename").value;
+		if (filename) {
+			go("../load/", {filename: filename});
+		} else {
+			alert("Please select a filename to load.");
+		}
+	});
+
+	// Add event listener for the DELETE button
+	const buttonDelete = document.getElementById("buttonDelete");
+	buttonDelete.addEventListener("click", function() {
+		let filename = document.getElementById("inputFilename").value;
+		if (filename) {
+			go("../delete/", {filename: filename});
+		} else {
+			alert("Please select a filename to delete.");
+		}
+	});
+
+	buttonClear.addEventListener("click", function() {
+		go("../clear/");
+	});
+
+	function captureScreenshot() {
+		const element = document.getElementById('inner-container');
+		html2canvas(element).then(canvas => {
+			const date = new Date();
+			const timestamp = date.toISOString().replace(/[-:]/g, '').replace(/[T]/g, '_').split('.')[0];
+			const filename = `${timestamp}.jpg`;
+			const link = document.createElement('a');
+			link.download = filename;
+			link.href = canvas.toDataURL('image/jpeg');
+			link.click();
+		});
+	}
+
+	document.getElementById('buttonCapture').addEventListener('click', captureScreenshot);
+</script>
+</body>
+
+</html>

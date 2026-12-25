@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Pre-commit guardrails: staged secret scan, gofmt, vet, tests.
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+if ! command -v go >/dev/null 2>&1 && [ -x "$HOME/sdk/go/bin/go" ]; then
+  PATH="$HOME/sdk/go/bin:$PATH"
+fi
+export PATH
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gl="$(command -v gitleaks)"
+elif [ -x "$HOME/bin/gitleaks" ]; then
+  gl="$HOME/bin/gitleaks"
+else
+  echo "pre-commit: gitleaks not found (PATH or $HOME/bin/gitleaks)" >&2
+  exit 1
+fi
+
+echo "pre-commit: gitleaks (staged)"
+"$gl" protect --staged --no-banner --redact --config .gitleaks.toml
+
+echo "pre-commit: gofmt"
+unformatted="$(git ls-files -z -- '*.go' | xargs -0 -r gofmt -l)"
+if [ -n "$unformatted" ]; then
+  echo "pre-commit: these files need gofmt:" >&2
+  echo "$unformatted" >&2
+  exit 1
+fi
+
+echo "pre-commit: go vet"
+go vet ./...
+
+echo "pre-commit: go test"
+go test ./...
