@@ -161,19 +161,37 @@ func TestSavedJSONHandler(t *testing.T) {
 }
 
 func TestGetJSONFiles(t *testing.T) {
-	// This test relies on the data/ directory existing with JSONs
+	dir := t.TempDir()
+	dataDir := filepath.Join(dir, "data")
+	if err := os.Mkdir(dataDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"Alpha.json", "Beta.json", "notes.txt"} {
+		if err := os.WriteFile(filepath.Join(dataDir, name), []byte(`{"Grey":"Fixture"}`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Chdir(dir)
+
 	files, err := getJSONFiles()
 	if err != nil {
 		t.Fatalf("getJSONFiles failed: %v", err)
 	}
-	if len(files) < 10 {
-		t.Errorf("expected at least 10 JSON files in data/, got %d", len(files))
+	got := map[string]bool{}
+	for _, name := range files {
+		got[name] = true
+	}
+	if len(files) != 2 || !got["Alpha.json"] || !got["Beta.json"] {
+		t.Errorf("getJSONFiles() = %v, want Alpha.json and Beta.json", files)
 	}
 }
 
 func TestSaveAndLoadRoundtrip(t *testing.T) {
-	// Use a temp dir variable (even if unused) to show intent for future
-	_ = t.TempDir()
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "data"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(dir)
 
 	p := &Page{
 		Grey:  "TestConcept",
@@ -183,10 +201,7 @@ func TestSaveAndLoadRoundtrip(t *testing.T) {
 		Green: "D",
 	}
 
-	// We can't easily override data dir without bigger refactor (Stage 2)
-	// So we just test that save produces a reasonable filename.
-	err := p.save()
-	if err != nil {
+	if err := p.save(); err != nil {
 		t.Fatalf("save failed: %v", err)
 	}
 	if p.Filename == "" {
@@ -196,8 +211,13 @@ func TestSaveAndLoadRoundtrip(t *testing.T) {
 		t.Errorf("unexpected filename format: %s", p.Filename)
 	}
 
-	// Cleanup the file we just created
-	_ = os.Remove("data/" + p.Filename)
+	raw, err := os.ReadFile(filepath.Join("data", p.Filename))
+	if err != nil {
+		t.Fatalf("saved file missing: %v", err)
+	}
+	if !strings.Contains(string(raw), `"Grey":"TestConcept"`) {
+		t.Errorf("saved file missing Grey: %s", raw)
+	}
 }
 
 // ======================================================

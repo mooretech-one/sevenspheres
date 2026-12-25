@@ -1,7 +1,6 @@
 # SevenSpheres Improvement Plan
 
 **Updated:** 2026-06-24  
-**Vault:** `~/Desktop/Grok/Projects/SevenSpheres.md`
 
 ## Current state
 
